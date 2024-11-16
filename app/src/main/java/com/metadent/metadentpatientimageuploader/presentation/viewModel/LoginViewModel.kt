@@ -8,6 +8,7 @@ import com.metadent.metadentpatientimageuploader.common.AuthState
 import com.metadent.metadentpatientimageuploader.common.TextFieldState
 import com.metadent.metadentpatientimageuploader.common.UiEvents
 import com.metadent.metadentpatientimageuploader.data.local.AppPreferences
+import com.metadent.metadentpatientimageuploader.data.remote.response.LoginResponse
 import com.metadent.metadentpatientimageuploader.domain.useCase.LoginUseCase
 import com.metadent.metadentpatientimageuploader.navigation.NavRoutes
 import com.metadent.metadentpatientimageuploader.utils.Resource
@@ -68,47 +69,42 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase,
                 }
             }
 
-            when (loginResult.result) {
-                is Resource.Success -> {
-                    Timber.tag("view model message:").d(
-                        loginResult.result
-                            .message
-                            .toString(),
-                    )
-                    val result = loginResult.result
-                    result.data?.payload?.let { appPreferences.saveAuthToken(it.token) }
-                    Timber.tag("token value").d(appPreferences.getUserToken())
-                    result.data?.payload?.let { appPreferences.saveUserData(it.user) }
-
-                    Timber.tag("user value").d(appPreferences.getUserData().toString())
-
-                    _eventFlow.emit(
-                        UiEvents.SnackBarEvents(
-                            (loginResult.result.data?.payload ?: "Success!").toString(),
-                        ),
-                    )
-                    delay(500)
-                    _eventFlow.emit(
-                        UiEvents.NavigationEvent("patients"),
-//                         NavRoutes.PatientsList.route
-                    )
-                }
-                is Resource.Error -> {
-                    Timber.tag("error model message:").d(
-                        loginResult.result.message.toString(),
-                    )
-                    _eventFlow.emit(
-                        UiEvents.SnackBarEvents(
-                            loginResult.result.message ?: "Error!",
-                        ),
-                    )
-                }
-                else -> {
-                    UiEvents.SnackBarEvents(
-                        (loginResult.result?.data?.payload ?: "Error!").toString(),
-                    )
-                }
-            }
+//            when (val result = loginResult.result) {
+//                is Resource.Success -> {
+//                    Timber.tag("view model message:").d(
+//                        result.data.toString()
+//                    )
+//
+//                    _eventFlow.emit(
+//                        UiEvents.SnackBarEvents(
+//                            result.data.toString(),
+//                        ),
+//                    )
+//                    delay(500)
+//                    _eventFlow.emit(
+//                        UiEvents.NavigationEvent("patients"),
+////                         NavRoutes.PatientsList.route
+//                    )
+//                }
+//                is Resource.Error -> {
+//                    Timber.tag("error model message:").d(
+//                        result.message.toString(),
+//                    )
+//
+//                    val payload = result.errorData as? LoginResponse.Failure
+//                    val errorMessage = payload?.message ?: "An error occurred"
+//                    _eventFlow.emit(
+//                        UiEvents.SnackBarEvents(
+//                            errorMessage
+//                        ),
+//                    )
+//                }
+//                else -> {
+//                    UiEvents.SnackBarEvents(
+//                        (loginResult.result ?: "Error!").toString(),
+//                    )
+//                }
+//            }
         }
     }
 }

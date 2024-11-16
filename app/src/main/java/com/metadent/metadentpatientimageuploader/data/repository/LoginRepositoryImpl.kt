@@ -10,24 +10,42 @@ import com.metadent.metadentpatientimageuploader.utils.Resource
 import okio.IOException
 
 class LoginRepositoryImpl(private val apiService: ApiService, private val preferences: AppPreferences):LoginRepository {
-    override suspend fun login(loginRequest: LoginRequest): Resource<LoginResponse> =
-       try {
+    override suspend fun login(loginRequest: LoginRequest): Resource<LoginResponse> {
+      return try {
            val response = apiService.login(loginRequest)
 
-           if (response.status =="FAILED"){
-               Resource.Error(response.status,response.payload)
+           when (response){
+//               "SUCCESS"->{
+//                   val payload = response.payload
+//                   preferences.saveAuthToken(payload)
+//                   preferences.saveUserData(payload.user)
+//                   Resource.Success(LoginResponse.Success(payload.token,payload.user))
+//               }
+//
+//               "FAIL"->{
+//                   Resource.Error("Failed to login", LoginResponse.Failure("Unauthorized"))
+//               }else->{
+//                   Resource.Error("Unknow Error")
+//               }
+               is LoginResponse.Success->{
+                   val token = response.token
+                   val user = response.user
+
+                   preferences.saveAuthToken(token)
+                   preferences.saveUserData(user)
+
+                   Resource.Success(response)
+               }
+
+               is LoginResponse.Failure->{
+                   Resource.Error(response.message)
+               }
            }
 
-           if (response.status=="SUCCESS"){
-               preferences.saveAuthToken(response.payload.token)
-               preferences.saveUserData(response.payload.user)
-               Resource.Success(response)
-           }
-
-           Resource.Success(response)
        }catch (e: IOException){
            Resource.Error("${e.message}")
        }catch (e:HttpException){
            Resource.Error("${e.message}")
        }
+    }
     }

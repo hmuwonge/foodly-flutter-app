@@ -17,6 +17,7 @@ import com.metadent.metadentpatientimageuploader.domain.useCase.ReadAppEntryUseC
 import com.metadent.metadentpatientimageuploader.domain.useCase.SaveAppEntryUseCase
 import com.metadent.metadentpatientimageuploader.utils.Constants.AUTH_PREFERENCES
 import com.metadent.metadentpatientimageuploader.utils.Constants.BASE_URL
+import com.metadent.metadentpatientimageuploader.utils.gson
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -61,7 +62,7 @@ object AppModule {
         return Retrofit
             .Builder()
             .baseUrl(BASE_URL)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .client(client)
             .build()
             .create(ApiService::class.java)
