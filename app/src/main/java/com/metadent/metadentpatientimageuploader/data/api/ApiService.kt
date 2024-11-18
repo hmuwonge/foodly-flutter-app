@@ -18,7 +18,7 @@ interface ApiService {
     suspend fun login(@Body loginRequest: LoginRequest):LoginResponse
 
     @Headers("Accept:application/json")
-    @GET(PATIENT)
+    @POST(PATIENT)
     suspend fun patients():PatientsDataResponse
 
 }

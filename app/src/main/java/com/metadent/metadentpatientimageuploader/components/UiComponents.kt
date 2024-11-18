@@ -1,18 +1,22 @@
 package com.metadent.metadentpatientimageuploader.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +24,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -192,4 +200,71 @@ fun BtnText(
     ) {
         Text(text = value)
     }
+}
+
+@Composable
+fun RoundedIconButton(
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = MaterialTheme.colorScheme.primary,
+    contentDescription: String? = null,
+) {
+    IconButton(
+        onClick = onClick,
+        modifier =
+        Modifier
+            .background(colorResource(id = R.color.socialButtonBgColor), shape = CircleShape)
+            .padding(horizontal = 2.dp)
+            .padding(vertical = 2.dp)
+            .size(50.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            tint = tint,
+            contentDescription = contentDescription,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+//    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppBar(
+    title: String?,
+    icon: ImageVector,
+    actionIcon: ImageVector?,
+    iconClickAction: () -> Unit,
+) {
+    TopAppBar(
+        modifier = Modifier.padding(horizontal = 10.dp).background(color = Color.Transparent),
+        colors =
+        TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.Transparent,
+//                titleContentColor = MaterialTheme.colorScheme.primaryContainer,
+        ),
+        navigationIcon = {
+            RoundedIconButton(
+                modifier = Modifier.padding(2.dp),
+                icon = icon,
+                onClick = { iconClickAction.invoke() },
+                contentDescription = "Add to favorites",
+            )
+        },
+        actions = {
+            if (actionIcon != null) {
+                RoundedIconButton(
+                    icon = actionIcon,
+                    onClick = { iconClickAction.invoke() },
+                    contentDescription = "Share to others",
+                )
+            }
+        },
+        title = {
+            if (title != null) {
+                Text(title)
+            }
+        },
+    )
 }

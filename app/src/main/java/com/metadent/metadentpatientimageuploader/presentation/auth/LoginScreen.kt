@@ -1,6 +1,6 @@
 package com.metadent.metadentpatientimageuploader.presentation.auth
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,17 +10,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,28 +36,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.metadent.metadentpatientimageuploader.R
 import com.metadent.metadentpatientimageuploader.RoutesNavigator
 import com.metadent.metadentpatientimageuploader.common.UiEvents
+import com.metadent.metadentpatientimageuploader.components.AppBar
 import com.metadent.metadentpatientimageuploader.components.BtnText
 import com.metadent.metadentpatientimageuploader.components.CustomOutlinedPasswordTextField
 import com.metadent.metadentpatientimageuploader.components.MOutlinedTextField
-import com.metadent.metadentpatientimageuploader.navigation.NavRoutes
 import com.metadent.metadentpatientimageuploader.presentation.viewModel.LoginViewModel
 import com.metadent.metadentpatientimageuploader.ui.theme.TextColorBold
 import com.metadent.metadentpatientimageuploader.ui.theme.TextColorOne
@@ -81,8 +81,7 @@ fun LoginScreen(
                 is UiEvents.SnackBarEvents -> {
                     snackbarHostState.showSnackbar(
                         message = event.message,
-                        duration = SnackbarDuration.Indefinite,
-                        withDismissAction = true,
+                        duration = SnackbarDuration.Short
                     )
                 }
                 is UiEvents.NavigationEvent -> {
@@ -96,18 +95,23 @@ fun LoginScreen(
     Scaffold(
         topBar = {
             AppBar(
-                title = null,
+                title = "Login ",
                 actionIcon = null,
                 icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
                 iconClickAction = { navController.navigateUp() },
             )
         },
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            SnackbarHost(hostState = snackbarHostState,
+                modifier = Modifier
+                    .fillMaxWidth()
+            )
         },
     ) { innerPadding ->
         Box(
-            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
         ) {
             Column(
                 modifier =
@@ -118,7 +122,10 @@ fun LoginScreen(
             if (loginState.isLoading) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
             }
-            Column(
+
+
+
+                Column(
                 modifier =
                 Modifier
                     .fillMaxSize(),
@@ -191,7 +198,4 @@ fun LoginScreen(
     }
 }
 
-@Composable
-fun AppBar(title: Nothing?, actionIcon: Nothing?, icon: ImageVector, iconClickAction: Any) {
 
-}

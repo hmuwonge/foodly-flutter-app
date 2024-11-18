@@ -1,5 +1,6 @@
 package com.metadent.metadentpatientimageuploader.utils
 
+import android.annotation.SuppressLint
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
@@ -12,6 +13,7 @@ import com.metadent.metadentpatientimageuploader.data.remote.response.User
 import java.lang.reflect.Type
 
 class PayloadDeserializer:JsonDeserializer<Payload> {
+    @SuppressLint("SuspiciousIndentation")
     override fun deserialize(
         json: JsonElement?,
         typeOfT: Type?,

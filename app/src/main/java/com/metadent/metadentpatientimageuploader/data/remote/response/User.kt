@@ -14,8 +14,6 @@ data class User(
     val alternativePhone: Any,
     @SerializedName("attendance_time_id")
     val attendanceTimeId: Any,
-    @SerializedName("availability")
-    val availability: List<Availability>,
     @SerializedName("bank_ban_number")
     val bankBanNumber: Any,
     @SerializedName("bank_name")
@@ -152,8 +150,6 @@ data class User(
     val rateType: Any,
     @SerializedName("reporting_to")
     val reportingTo: Any,
-    @SerializedName("roles")
-    val roles: List<Role>,
     @SerializedName("second_supervisor_id")
     val secondSupervisorId: Any,
     @SerializedName("status")
@@ -170,16 +166,4 @@ data class User(
     val updatedAt: String,
     @SerializedName("user_email")
     val userEmail: Any,
-    @SerializedName("verification_code")
-    val verificationCode: String,
-    @SerializedName("week_days")
-    val weekDays: List<Int>,
-    @SerializedName("weeks")
-    val weeks: List<Int>,
-    @SerializedName("work_in_city")
-    val workInCity: Any,
-    @SerializedName("work_permitt")
-    val workPermitt: Any,
-    @SerializedName("zipcode")
-    val zipcode: Any
 )

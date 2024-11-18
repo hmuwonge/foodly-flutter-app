@@ -10,24 +10,7 @@ import javax.inject.Inject
 
 class PatientsUseCase
 @Inject constructor(private val repository: PatientRepository){
-    private var cachedPatients = listOf<Patient>()
-
-    suspend fun patients(): PatientsResults{
-        val fetchPatientsResults=PatientsResults(result = repository.fetchPatientsData())
-
-        when (fetchPatientsResults.result){
-            is Resource.Success ->
-                cachedPatients = fetchPatientsResults.result.data?.payload ?: emptyList()
-
-            is Resource.Error -> {
-                Timber.tag("response has an error").d(fetchPatientsResults.result.data?.message)
-                UiEvents.SnackBarEvents(fetchPatientsResults.result.data?.message ?: "Error")
-            }
-
-            is Resource.Loading->{}
-            null -> TODO()
-        }
-
-        return fetchPatientsResults
+    suspend operator fun invoke(): PatientsResults{
+        return PatientsResults(result = repository.fetchPatientsData())
     }
 }

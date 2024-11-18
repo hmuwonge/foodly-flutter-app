@@ -10,9 +10,12 @@ import com.metadent.metadentpatientimageuploader.data.api.ApiService
 import com.metadent.metadentpatientimageuploader.data.local.AppPreferences
 import com.metadent.metadentpatientimageuploader.data.local.LocalUserManagerImpl
 import com.metadent.metadentpatientimageuploader.data.repository.LoginRepositoryImpl
+import com.metadent.metadentpatientimageuploader.data.repository.PatientsRepositoryImpl
 import com.metadent.metadentpatientimageuploader.domain.manager.LocalUserManager
 import com.metadent.metadentpatientimageuploader.domain.repository.LoginRepository
+import com.metadent.metadentpatientimageuploader.domain.repository.PatientRepository
 import com.metadent.metadentpatientimageuploader.domain.useCase.AppEntryUseCase
+import com.metadent.metadentpatientimageuploader.domain.useCase.PatientsUseCase
 import com.metadent.metadentpatientimageuploader.domain.useCase.ReadAppEntryUseCase
 import com.metadent.metadentpatientimageuploader.domain.useCase.SaveAppEntryUseCase
 import com.metadent.metadentpatientimageuploader.utils.Constants.AUTH_PREFERENCES
@@ -62,6 +65,7 @@ object AppModule {
         return Retrofit
             .Builder()
             .baseUrl(BASE_URL)
+//            .addConverterFactory(GsonConverterFactory.create())
             .addConverterFactory(GsonConverterFactory.create(gson))
             .client(client)
             .build()
@@ -78,4 +82,12 @@ object AppModule {
         readAppEntryUseCase = ReadAppEntryUseCase(localUserManager),
        saveAppEntryUseCase=SaveAppEntryUseCase(localUserManager)
     )
+
+    @Provides
+    @Singleton
+    fun providesPatientUseCase(repository: PatientRepository):PatientsUseCase= PatientsUseCase(repository)
+
+    @Provides
+    @Singleton
+    fun providePatientsRepository(apiService: ApiService,preferences: AppPreferences): PatientRepository=PatientsRepositoryImpl(apiService=apiService)
 }

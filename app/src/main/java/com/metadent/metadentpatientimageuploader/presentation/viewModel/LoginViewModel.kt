@@ -55,6 +55,8 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase,
                     password = passwordState.value.text,
                 )
 
+            Timber.tag("login response").d(loginResult.result.toString())
+
             _loginState.value = loginState.value.copy(isLoading = false)
 
             if (loginResult.emailError != null ||  loginResult.passwordError != null) {
@@ -69,42 +71,52 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase,
                 }
             }
 
-//            when (val result = loginResult.result) {
-//                is Resource.Success -> {
-//                    Timber.tag("view model message:").d(
-//                        result.data.toString()
-//                    )
-//
-//                    _eventFlow.emit(
-//                        UiEvents.SnackBarEvents(
-//                            result.data.toString(),
-//                        ),
-//                    )
-//                    delay(500)
-//                    _eventFlow.emit(
-//                        UiEvents.NavigationEvent("patients"),
-////                         NavRoutes.PatientsList.route
-//                    )
-//                }
-//                is Resource.Error -> {
-//                    Timber.tag("error model message:").d(
-//                        result.message.toString(),
-//                    )
-//
-//                    val payload = result.errorData as? LoginResponse.Failure
-//                    val errorMessage = payload?.message ?: "An error occurred"
-//                    _eventFlow.emit(
-//                        UiEvents.SnackBarEvents(
-//                            errorMessage
-//                        ),
-//                    )
-//                }
-//                else -> {
-//                    UiEvents.SnackBarEvents(
-//                        (loginResult.result ?: "Error!").toString(),
-//                    )
-//                }
-//            }
+            when (val result = loginResult.result) {
+                is Resource.Success -> {
+                    val payload = result.data
+
+                    // Ensure the payload is of type LoginResponse.Success
+                    if (payload is LoginResponse.Success){
+                        val token = payload.token
+                        val user = payload.user
+
+                        // Save token and user data
+                        appPreferences.saveAuthToken(token)
+                        appPreferences.saveUserData(user)
+
+                        Timber.tag("ViewModel Message:").d("Token: $token, User: $user")
+                        _eventFlow.emit(
+                            UiEvents.SnackBarEvents(
+                                "Logged In successfully",
+                            ),
+                        )
+
+                        delay(300)
+                        _eventFlow.emit(
+                            UiEvents.NavigationEvent("patients"),
+//                         NavRoutes.PatientsList.route
+                        )
+                    }else
+                        Timber.e("Unexpected payload type: $payload")
+                }
+
+                is Resource.Error -> {
+                    val errorMessage = result.status
+                    _eventFlow.emit(
+                        UiEvents.SnackBarEvents(
+                            errorMessage ?: "An error occurred"
+                        ),
+                    )
+                }
+
+                else -> {
+                    if (result != null) {
+                        UiEvents.SnackBarEvents(
+                            (result.status ?: "Error!").toString(),
+                        )
+                    }
+                }
+            }
         }
     }
 }
