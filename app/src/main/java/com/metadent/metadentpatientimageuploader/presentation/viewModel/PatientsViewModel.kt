@@ -46,4 +46,5 @@ class PatientsViewModel @Inject constructor(private val patientsUseCase: Patient
         } catch (e: Exception) {
             Timber.tag("error").d(e)
         }
+
 }

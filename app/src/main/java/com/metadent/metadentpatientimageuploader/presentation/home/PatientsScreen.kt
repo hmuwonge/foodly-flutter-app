@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -14,6 +15,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.List
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
@@ -30,7 +34,10 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.metadent.metadentpatientimageuploader.R
 import com.metadent.metadentpatientimageuploader.RoutesNavigator
+import com.metadent.metadentpatientimageuploader.components.AppBar
+import com.metadent.metadentpatientimageuploader.components.CustomTextField
 import com.metadent.metadentpatientimageuploader.data.remote.response.Patient
 import com.metadent.metadentpatientimageuploader.presentation.viewModel.PatientsViewModel
 import com.metadent.metadentpatientimageuploader.ui.theme.TextColorBold
@@ -48,18 +55,48 @@ fun PatientScreen(navController: RoutesNavigator){
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(key1=true) {
-        viewModel.getPatientsData()
+        if (patientsList.isEmpty()){
+            viewModel.getPatientsData()
+        }
+
     }
 
     Scaffold(
+        topBar = {
+        }
     ) {contentPadding->
         Box(modifier = Modifier.fillMaxWidth().padding(contentPadding)) {
-            LazyColumn(state = lazyState, modifier = Modifier.fillMaxWidth().padding(15.dp)) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(15.dp)
+            ) {
 
-                item {
-                    ListView(patientsList, navController)
+//                item {
+                    CustomTextField(painterResource(id = R.drawable.search), "Search patient name")
+//                }
+                Spacer(Modifier.height(10.dp))
+                if (patientState.isLoading) {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                }
+                if (patientsList.isNotEmpty() && !patientState.isLoading) {
+                    LazyColumn(
+                        state = lazyState,
+
+                    ) {
+                        item {
+                            ListView(patientsList, navController)
+                        }
+                    }
+                }else{
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("No Data found")
+                    }
                 }
             }
+
         }
 
     }
@@ -75,7 +112,7 @@ fun ListView(list: List<Patient>, navController: RoutesNavigator) {
         list.withIndex().forEach { (index, item) ->
             Box(
                 modifier =Modifier
-                    .clickable {  }
+                    .clickable { navController.navigateTo("patients/${item.id}") }
                     .height(60.dp)
                     .background(color = inputBg, shape = RoundedCornerShape(10.dp)),
             ) {
@@ -109,7 +146,7 @@ fun ListView(list: List<Patient>, navController: RoutesNavigator) {
                                     append(item.firstName)
                                 }
 
-                                append("")
+                                append(" ")
                                 withStyle(
                                     style =
                                     SpanStyle(

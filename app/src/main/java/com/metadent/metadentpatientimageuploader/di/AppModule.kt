@@ -46,7 +46,7 @@ object AppModule {
     @Provides
     @Singleton
     fun provideLoginRepository(apiService: ApiService,preferences: AppPreferences)
-    :LoginRepository=LoginRepositoryImpl(apiService=apiService,preferences=preferences)
+    :LoginRepository=LoginRepositoryImpl(apiService=apiService)
 
 
     @Provides

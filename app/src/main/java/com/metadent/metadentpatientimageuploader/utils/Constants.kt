@@ -4,7 +4,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 
 object Constants {
-    const val BASE_URL = "http://192.168.0.133:8000/api/"
+    const val BASE_URL = "http://192.168.0.106:8000/api/"
     const val AUTH_PREFERENCES = "AUTH_PREF"
     const val APP_ENTRY = "appEntry"
     val AUTH_KEY = stringSetPreferencesKey("auth_key")

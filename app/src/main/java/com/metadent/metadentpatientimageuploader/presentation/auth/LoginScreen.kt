@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -51,10 +52,12 @@ import com.metadent.metadentpatientimageuploader.common.UiEvents
 import com.metadent.metadentpatientimageuploader.components.AppBar
 import com.metadent.metadentpatientimageuploader.components.BtnText
 import com.metadent.metadentpatientimageuploader.components.CustomOutlinedPasswordTextField
+import com.metadent.metadentpatientimageuploader.components.HeadingText
 import com.metadent.metadentpatientimageuploader.components.MOutlinedTextField
 import com.metadent.metadentpatientimageuploader.presentation.viewModel.LoginViewModel
 import com.metadent.metadentpatientimageuploader.ui.theme.TextColorBold
 import com.metadent.metadentpatientimageuploader.ui.theme.TextColorOne
+import com.metadent.metadentpatientimageuploader.ui.theme.primary
 
 
 @Composable
@@ -94,12 +97,7 @@ fun LoginScreen(
 
     Scaffold(
         topBar = {
-            AppBar(
-                title = "Login ",
-                actionIcon = null,
-                icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
-                iconClickAction = { navController.navigateUp() },
-            )
+
         },
         snackbarHost = {
             SnackbarHost(hostState = snackbarHostState,
@@ -107,10 +105,12 @@ fun LoginScreen(
                     .fillMaxWidth()
             )
         },
+
     ) { innerPadding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .fillMaxWidth()
                 .padding(innerPadding),
         ) {
             Column(
@@ -118,12 +118,14 @@ fun LoginScreen(
                 Modifier
                     .fillMaxSize()
                     .padding(horizontal = 16.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
+
+                HeadingText("Metadent Patient Document Manager")
             if (loginState.isLoading) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally), color = primary)
             }
-
-
 
                 Column(
                 modifier =
@@ -150,7 +152,7 @@ fun LoginScreen(
 
                 Column(
                     modifier =
-                    Modifier
+                    Modifier.fillMaxWidth()
                         .padding(10.dp),
                 ) {
                     Text(
@@ -187,10 +189,10 @@ fun LoginScreen(
                         passwordState = passwordState.text,
                     )
 
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
                     BtnText(value = "Login", clickAction = { viewModel.signUpUser()
 
-                    }, 280.dp)
+                    }, modifier = Modifier.fillMaxWidth().height(60.dp))
                 }
             }
         }

@@ -5,4 +5,5 @@ import com.metadent.metadentpatientimageuploader.utils.Resource
 
 interface PatientRepository {
     suspend fun fetchPatientsData(): Resource<PatientsDataResponse>
+
 }

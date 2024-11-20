@@ -24,6 +24,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -43,12 +45,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.metadent.metadentpatientimageuploader.R
 import com.metadent.metadentpatientimageuploader.ui.theme.ButtonBgOne
 import com.metadent.metadentpatientimageuploader.ui.theme.inputBg
+import com.metadent.metadentpatientimageuploader.ui.theme.primary
 
 @Composable
 fun HeadingText(value: String){
@@ -96,9 +100,9 @@ fun MOutlinedTextField(
         colors =
         OutlinedTextFieldDefaults.colors(
             cursorColor = ButtonBgOne,
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            focusedBorderColor = primary,
             unfocusedBorderColor = Color.Transparent,
-            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            focusedLabelColor = primary,
             unfocusedContainerColor = inputBg
         ),
         keyboardOptions = keyboardOptions,
@@ -140,10 +144,10 @@ fun CustomOutlinedPasswordTextField(
         colors =
         OutlinedTextFieldDefaults.colors(
             cursorColor = ButtonBgOne,
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            focusedBorderColor = primary,
             unfocusedBorderColor = Color.Transparent,
             unfocusedContainerColor = inputBg,
-            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            focusedLabelColor = primary,
         ),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         onValueChange = onValueChange,
@@ -189,17 +193,23 @@ fun CustomOutlinedPasswordTextField(
 fun BtnText(
     value: String,
     clickAction: ()->Unit,
-    width: Dp
+    modifier: Modifier = Modifier,
 ){
     TextButton(
-        modifier = Modifier.width(width).height(48.dp),
+        modifier = modifier,
         contentPadding = PaddingValues(),
         colors = ButtonDefaults.buttonColors(ButtonBgOne),
-        shape = RoundedCornerShape(15),
+        shape = RoundedCornerShape(12),
         onClick = {clickAction.invoke()}
     ) {
-        Text(text = value)
+        Text(text = value,modifier=Modifier.padding(10.dp))
     }
+}
+
+@Preview
+@Composable
+fun PreviewAll(){
+    BtnText(value = "Test upload", clickAction = {})
 }
 
 @Composable
@@ -233,38 +243,79 @@ fun RoundedIconButton(
 @Composable
 fun AppBar(
     title: String?,
-    icon: ImageVector,
-    actionIcon: ImageVector?,
-    iconClickAction: () -> Unit,
+    icon: ImageVector?,
+    iconClickAction: () -> Unit?,
 ) {
     TopAppBar(
-        modifier = Modifier.padding(horizontal = 10.dp).background(color = Color.Transparent),
+        modifier = Modifier
+            .padding(horizontal = 10.dp)
+            .background(color = Color.Transparent)
+        ,
         colors =
         TopAppBarDefaults.topAppBarColors(
             containerColor = Color.Transparent,
-//                titleContentColor = MaterialTheme.colorScheme.primaryContainer,
+                titleContentColor = primary,
         ),
         navigationIcon = {
-            RoundedIconButton(
-                modifier = Modifier.padding(2.dp),
-                icon = icon,
-                onClick = { iconClickAction.invoke() },
-                contentDescription = "Add to favorites",
-            )
-        },
-        actions = {
-            if (actionIcon != null) {
+            if (icon != null) {
                 RoundedIconButton(
-                    icon = actionIcon,
+                    modifier = Modifier.padding(2.dp),
+                    icon = icon,
                     onClick = { iconClickAction.invoke() },
-                    contentDescription = "Share to others",
+                    contentDescription = "Add to favorites",
                 )
             }
         },
+
         title = {
             if (title != null) {
                 Text(title)
             }
+        },
+    )
+}
+
+@Composable
+fun CustomTextField(
+    painterResource: Painter,
+    labelValue: String,
+) {
+    val text =
+        remember {
+            mutableStateOf("")
+        }
+
+    TextField(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .height(60.dp)
+            .clip(RoundedCornerShape(1.dp)),
+        label = { Text(text = labelValue) },
+        value = text.value,
+        shape = RoundedCornerShape(14.dp),
+        colors =
+
+        TextFieldDefaults.colors(
+            cursorColor = MaterialTheme.colorScheme.primary,
+            focusedTextColor = MaterialTheme.colorScheme.primary,
+            unfocusedTextColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent, // removes unfocused bottom bordr colore
+            focusedIndicatorColor = Color.Transparent, // removes focused bottom bordr colore
+            focusedLabelColor = primary,
+            unfocusedContainerColor = inputBg,
+        ),
+
+        keyboardOptions = KeyboardOptions.Default,
+        onValueChange = {
+            text.value = it
+        },
+        leadingIcon = {
+            Icon(
+                modifier = Modifier.size(20.dp),
+                painter = painterResource,
+                contentDescription = "profile icon",
+            )
         },
     )
 }
