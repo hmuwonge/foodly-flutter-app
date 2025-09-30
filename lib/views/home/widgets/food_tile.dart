@@ -8,7 +8,7 @@ import 'package:foody/common/reusable_text.dart';
 import 'package:foody/constants/constants.dart';
 
 class FoodTile extends StatelessWidget {
-  FoodTile({super.key, required this.food});
+  const FoodTile({super.key, required this.food});
 
   final dynamic food;
 
